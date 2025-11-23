@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediVault AI Lab Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              medical: {
+                50: '#f0f9ff',
+                100: '#e0f2fe',
+                500: '#0ea5e9',
+                600: '#0284c7',
+                900: '#0c4a6e',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+      /* Custom scrollbar for cleaner look */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #f1f1f1; }
+      ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+      /* --- PRINT STYLES FOR PDF EXPORT --- */
+      @media print {
+        @page { margin: 1cm; size: A4; }
+        
+        /* Reset Page */
+        html, body { 
+            background-color: white !important; 
+            height: auto !important; 
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+        
+        /* Hide Application UI */
+        .no-print, 
+        .modal-overlay, 
+        header, 
+        nav, 
+        button,
+        #root > div:not(.print-source) { 
+            display: none !important; 
+        }
+        
+        /* Show Print Source */
+        .print-source {
+            display: block !important;
+            visibility: visible !important;
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: auto !important;
+            z-index: 9999 !important;
+            background: white !important;
+            overflow: visible !important;
+        }
+
+        /* Ensure content flows */
+        .print-source * {
+            visibility: visible !important;
+        }
+
+        /* Break controls */
+        .print-break-inside-avoid { break-inside: avoid; page-break-inside: avoid; }
+        .print-break-before { break-before: page; page-break-before: always; }
+        .print-break-after { break-after: page; page-break-after: always; }
+      }
+
+      /* Screen styles to hide the print source during normal use.
+         Use off-screen positioning instead of display:none so charts can render. */
+      .print-source {
+          position: fixed;
+          top: 0;
+          left: -10000px;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          z-index: -1;
+          /* Do not use display: none, or Recharts won't calculate dimensions */
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.4.1"
+  }
+}
+</script>
+<!-- PDF.js for in-app rendering -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  // Configure worker immediately
+  if (window.pdfjsLib) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

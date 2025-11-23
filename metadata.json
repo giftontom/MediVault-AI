@@ -1,0 +1,5 @@
+{
+  "name": "MediVault AI Lab Analyzer",
+  "description": "A patient-centric application to upload, analyze, and visualize medical lab reports using Gemini AI for insights and historical trend tracking.",
+  "requestFramePermissions": []
+}
